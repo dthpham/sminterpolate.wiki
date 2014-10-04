@@ -1,5 +1,3 @@
-# Dependencies
-
 You should install these manually if you're building from source.
 
 ####Ubuntu, Debian:
