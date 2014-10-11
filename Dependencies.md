@@ -1,9 +1,19 @@
 You should install these manually if you're building from source.
 
+####Arch Linux:
+
+* [`git`]()
+* [`opencl-icd`]()
+* [`python2-numpy`]()
+* [`python2-setuptools`]()
+* [`opencv (>=2.4.8)`]()
+* [`ffmpeg (>=2.4.1)`]()
+* [`x264`]()
+
 ####Debian:
 
-Enable `contrib` and `non-free` packages in /etc/apt/sources.list,
-and then run apt-get update before installing these packages.
+Enable `contrib` and `non-free` components in `/etc/apt/sources.list`
+and then run `$ apt-get update` before installing these packages.
 
 * [`git`]()
 * [`build-essential`]()
@@ -19,13 +29,3 @@ and then run apt-get update before installing these packages.
 * [`libav-tools`]()
 * [`x264`]()
 * [`amd-libopencl1`]()
-
-####Arch Linux:
-
-* [`git`]()
-* [`opencl-icd`]()
-* [`python2-numpy`]()
-* [`python2-setuptools`]()
-* [`opencv (>=2.4.8)`]()
-* [`ffmpeg (>=2.4.1)`]()
-* [`x264`]()
