@@ -1,11 +1,13 @@
 You should install these manually if you're building from source.
 
-####Ubuntu, Debian:
+####Debian:
+
+Enable `contrib` and `non-free` packages in /etc/apt/sources.list,
+and then run apt-get update before installing these packages.
 
 * [`git`]()
 * [`build-essential`]()
 * [`pkg-config`]()
-* [`ffmpeg`]()
 * [`python-dev`]()
 * [`python-setuptools`]()
 * [`python-numpy`]()
@@ -14,13 +16,16 @@ You should install these manually if you're building from source.
 * [`libopencv-dev (>=2.4.8)`]()
 * [`libopencv-ocl-dev`]()
 * [`mesa-common-dev`]()
-* [`ocl-icd-libopencl1`]()
+* [`libav-tools`]()
+* [`x264`]()
+* [`amd-libopencl1`]()
 
-####On Arch Linux:
+####Arch Linux:
 
 * [`git`]()
-* [`python-setuptools`]()
-* [`libcl`]()
-* [`ffmpeg (>=2.4.1)`]()
-* [`opencv (>=2.4.9)`]()
+* [`opencl-icd`]()
 * [`python2-numpy`]()
+* [`python2-setuptools`]()
+* [`opencv (>=2.4.8)`]()
+* [`ffmpeg (>=2.4.1)`]()
+* [`x264`]()
