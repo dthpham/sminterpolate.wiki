@@ -1,5 +1,3 @@
-You should install these manually if you're building from source.
-
 ####Arch Linux:
 
 * [`git`]()
@@ -16,16 +14,13 @@ Enable `contrib` and `non-free` components in `/etc/apt/sources.list`
 and then run `$ apt-get update` before installing these packages.
 
 * [`git`]()
-* [`build-essential`]()
 * [`pkg-config`]()
 * [`python-dev`]()
 * [`python-setuptools`]()
-* [`python-numpy`]()
 * [`python-opencv`]()
 * [`opencl-headers`]()
-* [`libopencv-dev (>=2.4.8)`]()
-* [`libopencv-ocl-dev`]()
+* [`libopencv-dev`]()
 * [`mesa-common-dev`]()
+* [`ocl-icd-opencl-dev`]()
 * [`libav-tools`]()
 * [`x264`]()
-* [`amd-libopencl1`]()
