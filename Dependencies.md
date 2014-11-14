@@ -1,11 +1,20 @@
+####OS X:
+
+You should install these with `homebrew`.
+
+* [`python`]()
+* [`numpy`]()
+* [`ffmpeg --with-libvorbis --with-libass`]()
+* [`opencv --with-ffmpeg`]()
+
 ####Arch Linux:
 
 * [`git`]()
 * [`opencl-icd`]()
 * [`python2-numpy`]()
 * [`python2-setuptools`]()
-* [`opencv (>=2.4.8)`]()
-* [`ffmpeg (>=2.4.1)`]()
+* [`opencv`]()
+* [`ffmpeg`]()
 * [`x264`]()
 
 ####Debian:
