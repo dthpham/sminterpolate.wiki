@@ -1,7 +1,8 @@
 ####OS X:
 
-You should install these with `homebrew`.
+Install these with `homebrew`:
 
+* [`pkg-config`]()
 * [`ffmpeg --with-libvorbis --with-libass`]()
 * [`opencv --with-ffmpeg`]()
 
@@ -18,7 +19,7 @@ You should install these with `homebrew`.
 ####Debian 8.x:
 
 Enable `contrib` and `non-free` components in `/etc/apt/sources.list`
-and then run `$ apt-get update` before installing these packages.
+and then run `apt-get update` before installing these packages.
 
 * [`git`]()
 * [`pkg-config`]()
