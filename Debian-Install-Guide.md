@@ -1,3 +1,5 @@
+Only Debian 8.x (Jessie) is supported at the moment.
+
 ####Debian 8.x:
 
 Add `contrib` and `non-free` components to your `/etc/apt/sources.list`.
