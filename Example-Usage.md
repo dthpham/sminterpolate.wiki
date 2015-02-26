@@ -1,5 +1,3 @@
-##Example Usage
-
 For a full list of options run `butterflow -h`.
 
 ####Increase a video's frame rate to `120fps`:
@@ -11,7 +9,7 @@ butterflow --playback-rate 120 [video]
 ####Slow-mo a clip with a target frame rate of `400fps`:
 
 ```
-butterflow -r 59.94 -s full,fps=400 [video]
+butterflow -r 60/1.001 -s full,fps=400 [video]
 ```
 
 ####Slow-mo a clip to `0.25x` quarter speed:
