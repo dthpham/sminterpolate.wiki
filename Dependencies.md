@@ -24,7 +24,6 @@ and then run `apt-get update` before installing these packages.
 * [`git`]()
 * [`pkg-config`]()
 * [`python-dev`]()
-* [`python-setuptools`]()
 * [`python-opencv`]()
 * [`opencl-headers`]()
 * [`libopencv-dev`]()
