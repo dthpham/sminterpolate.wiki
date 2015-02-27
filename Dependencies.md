@@ -30,4 +30,5 @@ and then run `apt-get update` before installing these packages.
 * [`mesa-common-dev`]()
 * [`ocl-icd-opencl-dev`]()
 * [`libav-tools`]()
+* [`libvorbisfile3`]()
 * [`x264`]()
