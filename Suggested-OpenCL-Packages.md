@@ -1,3 +1,5 @@
+The AMD implementation supports AMD *and* Intel CPUs and is recommended if you have either.
+
 ####Arch Linux:
 
 * [`opencl-nvidia`]()
@@ -16,8 +18,3 @@
 * [`mesa-opencl-icd`]()
 * [`beignet`]()
 * [`pocl-opencl-icd`]()
-
-##Notes
-
-The AMD implementation is recommended if you have either an AMD or Intel CPU as
-it supports them both.
