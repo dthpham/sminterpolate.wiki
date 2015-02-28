@@ -1,3 +1,5 @@
-Some demos:
-
-* [Slow-mo with multiple sub regions](http://srv.dthpham.me/video/jet.mp4)
+* [Slow-mo at `10x`, `butterflow` vs `ffmpeg`](http://srv.dthpham.me/video/blow.mp4)
+* [Source video at `1x`](http://srv.dthpham.me/video/smile_30fps_1x.mp4)
+* [Slow-mo at `10x`](http://srv.dthpham.me/video/smile_300fps_10x.mp4)
+* [Slow-mo at `40x`/`1200 fps`](http://srv.dthpham.me/video/smile_1200fps_40x.mp4)
+* [Slow-mo with multiple sub regions](http://srv.dthpham.me/video/plane.mp4)
