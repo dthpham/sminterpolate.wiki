@@ -1,4 +1,4 @@
-The AMD implementation supports AMD *and* Intel CPUs and is recommended if you have either.
+Note: The AMD implementation is capable of supporting AMD *and* Intel CPUs.
 
 ####Arch Linux:
 
