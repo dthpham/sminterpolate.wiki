@@ -1,6 +1,3 @@
 * [Slow-mo at `10x`, `butterflow` vs `ffmpeg`](http://srv.dthpham.me/video/blow.mp4)
-* [Source video at `1x`](http://srv.dthpham.me/video/smile_1x.mp4)
-* [Slow-mo at `10x`](http://srv.dthpham.me/video/smile_10x.mp4)
-* [Slow-mo at `40x`/`1200 fps`](http://srv.dthpham.me/video/smile_40x.mp4)
 * [Slow-mo with multiple sub regions](http://srv.dthpham.me/video/jet.mp4)
 * [Smooth motion `96 fps` video from `24 fps` source on the right](http://srv.dthpham.me/video/badsleep.mp4)
