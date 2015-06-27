@@ -1,8 +1,18 @@
+#Display
+
+##Add information
+
+Use `-a, --add-info` to embed debugging info into the output video.
+
+##Text type
+
+Use `-tt, --text-type {light,dark,stroke}` to change the coloring or to use a stroked version of the information text.
+
 #Filters
 
 ##Video Scale:
 
-Use `-vs [scale], --video-scale [scale]` To scale the output video to a percentage of its original size. Here the input video will be scaled down 75%:
+Use `-vs, --video-scale [scale]` To scale the output video to a percentage of its original size. Here the input video will be scaled down 75%:
 
 ```
 butterflow -vs 0.75 [video]
