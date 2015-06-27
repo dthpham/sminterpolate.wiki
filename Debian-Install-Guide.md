@@ -10,14 +10,14 @@ Add a new repository to `/etc/apt/sources.list`.
 deb http://repo.dthpham.me/ jessie main
 ```
 
-Import key that is used to sign the release:
+Import key that is used to sign the release.
 
 ```
 gpg --keyserver pgp.mit.edu --recv-keys 458C370A
 gpg -a --export 458C370A | sudo apt-key add -
 ```
 
-Finally install it like any other software package:
+Finally install it like any other software package.
 
 ```
 apt-get update
