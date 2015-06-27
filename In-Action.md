@@ -2,4 +2,4 @@
 
 [Slow-mo with multiple sub regions](http://srv.dthpham.me/video/jet.mp4)
 
-[Motion interpolated 96fps video from 24fps source on the right](http://srv.dthpham.me/video/badsleep.mp4)
+[Motion interpolated 96fps video from a 24fps source on the right](http://srv.dthpham.me/video/badsleep.mp4)
