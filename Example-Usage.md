@@ -47,12 +47,12 @@ butterflow -s a=2,b=4,fps=500 [video]
 
 #Multiple subregions
 
-#####With two regions:
+#####With two regions
 ```
 butterflow -s a=1,b=2,spd=0.5:a=9,b=end,spd=0.5 [video]
 ```
 
-#####With four regions:
+#####With four regions
 ```
 butterflow -s \
 a=4.2,b=6,spd=0.125:\
