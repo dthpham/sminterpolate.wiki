@@ -5,11 +5,6 @@
 butterflow -r 120 [video]
 ```
 
-#####Interpolate 2 frames between every pair of source frames
-```
-butterflow -s full,btw=2 [video]
-```
-
 #Modifying fps, speed, and duration
 
 #####Slowmo a video with a target frame rate of 500fps
