@@ -29,7 +29,7 @@ butterflow -s full,dur=30 [video]
 butterflow -s a=5,b=6,spd=0.5 [video]
 ```
 
-#####Slowmo a 1.5s region to be 3s long
+#####Slowmo a 0.5s region to be 3s long
 ```
 butterflow -s a=1.5,b=2,dur=3 [video]
 ```
