@@ -4,9 +4,17 @@
 
 Use `-a, --add-info` to embed debugging info into the output video.
 
+```
+butterflow -a [video]
+```
+
 ##Text type
 
 Use `-tt, --text-type {light,dark,stroke}` to change the coloring or to use a stroked version of the information text.
+
+```
+butterflow -tt stroke [video]
+```
 
 #Filters
 
