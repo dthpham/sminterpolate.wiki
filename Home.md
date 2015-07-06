@@ -1,1 +1,1 @@
-This wiki is a place for documentation and hints related to `butterflow`. Enjoy.
+This wiki is a place for documentation and hints related to [Butterflow](https://github.com/dthpham/butterflow). Enjoy.
