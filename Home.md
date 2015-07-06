@@ -1,3 +1,1 @@
-# Questions?
-
-Send an email to <mailto:dthpham@gmail.com>
+This wiki is a place for documentation and hints related to `butterflow`. Enjoy.
