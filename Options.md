@@ -10,7 +10,7 @@ butterflow -a [video]
 
 ##Text type
 
-Use `-tt, --text-type {light,dark,stroke}` to change the coloring or to use a stroked version of the information text.
+Use `-tt, --text-type {light,dark,stroke}` to change the coloring or to use a stroked version of the information overlay text.
 
 ```
 butterflow -tt stroke [video]
