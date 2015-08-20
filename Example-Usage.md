@@ -1,11 +1,11 @@
-#Modifying frame rate
+#Change frame rate
 
 #####Increase a video's frame rate to 120fps
 ```
 butterflow -r 120 [video]
 ```
 
-#Modifying fps, speed, and duration
+#Slow motion
 
 #####Slowmo a video with a target frame rate of 500fps
 ```
@@ -22,7 +22,7 @@ butterflow -s full,spd=0.25 [video]
 butterflow -s full,dur=30 [video]
 ```
 
-#Modifying a region in the video
+#Regions
 
 #####Slowmo a 1s region by 0.5x speed
 ```
@@ -40,7 +40,7 @@ butterflow -s a=2,b=4,fps=500 [video]
 ```
 
 
-#Multiple subregions
+#Multiple Regions
 
 #####With two regions
 ```
