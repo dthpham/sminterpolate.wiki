@@ -1,4 +1,4 @@
-#Change frame rate
+#Frame Rate
 
 #####Increase a video's frame rate to 120fps
 ```
