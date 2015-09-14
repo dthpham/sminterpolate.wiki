@@ -8,7 +8,7 @@
 
 * `python2-setuptools`
 * `python2-numpy`
-* `khronos-ocl-icd`
+* `ocl-icd`
 * `ffmpeg`
 * `opencv`
 
