@@ -35,8 +35,8 @@ python setup.py develop
 Begin by installing all the dependencies:
 
 ```
-sudo pacman -S python2-virtualenv python2-setuptools python2-numpy ocl-icd \
-ffmpeg opencv
+sudo pacman -S python2-virtualenv python2-setuptools python2-numpy \
+ocl-icd ffmpeg opencv
 ```
 
 Then:
