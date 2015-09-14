@@ -24,7 +24,7 @@ git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python butterflow
 cd butterflow
 source bin/activate
-# Add this to your ~/.profile if you don't want to avoid doing this
+# Add this to your ~/.profile if you want to avoid doing this
 # every time you activate the virtual environment
 export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
 python setup.py develop
