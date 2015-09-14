@@ -12,7 +12,7 @@
 * `ffmpeg`
 * `opencv`
 
-#Debian 8.x
+#Debian Jessie
 
 * `git`
 * `pkg-config`
