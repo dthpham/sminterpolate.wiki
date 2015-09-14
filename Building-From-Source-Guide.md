@@ -50,9 +50,7 @@ python setup.py develop
 
 After installing the package, you still need to install at least one
 vendor-specific implementation of OpenCL that supports your hardware. No setup
-is necessary on OS X because support is provided by default. See
-[Suggested OpenCL Packages](https://github.com/dthpham/butterflow/wiki/Suggested-OpenCL-Packages)
-for some options.
+is necessary on OS X because support is provided by default.
 
 For additional information on how to satisfy the OpenCL requirements, please
 read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo). If
