@@ -1,18 +1,19 @@
-#Building
+# Building
 
-##OS X
+## OS X
 
 First, install dependencies with [Homebrew](http://brew.sh/):
 
 ```
 brew install pkg-config
-brew install ffmpeg --with-libvorbis --with-libass
+brew install ffmpeg --with-libvorbis --with-libass --with-libx265
 brew install opencv --with-ffmpeg
 ```
 
-Then install virtualenv using pip:
+Then install packages to set up a virtual environment:
 
 ```
+sudo easy_install pip
 pip install virtualenv
 ```
 
@@ -20,46 +21,49 @@ Finally build and install a development version of Butterflow:
 
 ```
 git clone https://github.com/dthpham/butterflow.git
-virtualenv -p /usr/bin/python2 butterflow
+virtualenv -p /usr/bin/python butterflow
 cd butterflow
 source bin/activate
+# Add this to your ~/.profile if you don't want to avoid doing this
+# every time you activate the virtual environment
+export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
 python setup.py develop
 ```
 
-##Arch Linux
+## Arch Linux
 
 Begin by installing all the dependencies:
 
 ```
-sudo pacman -S python2-virtualenv python2-setuptools python2-numpy ocl-icd ffmpeg opencv
+sudo pacman -S python2-virtualenv python2-setuptools python2-numpy ocl-icd \
+ffmpeg opencv
 ```
 
-Then build and install Butterflow in a virtual environment:
+Then:
 
 ```
 git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python2 butterflow
 cd butterflow
 source bin/activate
-touch lib/python2.7/site-packages/opencv.pth
 echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/opencv.pth
 python setup.py develop
 ```
 
-#Setup
+# Setup OpenCL
 
 After installing the package, you still need to install at least one
 vendor-specific implementation of OpenCL that supports your hardware. No setup
-is necessary on OS X because support is provided by default.
+is necessary on OS X because OpenCL support is provided by default.
 
 For additional information on how to satisfy the OpenCL requirements, please
 read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo). If
 you're on Arch Linux, have a look at their
 [GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
 
-#Testing
+# Testing
 
-To test that it was built successfully (on all platforms):
+To test that Butterflow was built and set up successfully:
 
 ```
 butterflow -d
