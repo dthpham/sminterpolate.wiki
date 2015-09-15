@@ -2,10 +2,10 @@
 
 Ideally, you should install Butterflow using a package manager. The
 instructions on this page are meant for those who wish to install Butterflow
-from source to have access to the latest version on Github or for development
-purposes.
+from source to have access to the latest version on Github or for general
+development.
 
-Butterflow is confirmed to be working under OS X Yosemite, Arch Linux,
+Butterflow has been tested and works under OS X Yosemite, Arch Linux,
 and Windows 10. It's possible to build Butterflow on different Linux
 distributions but support for them is limited.
 
