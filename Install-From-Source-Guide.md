@@ -61,11 +61,14 @@ read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo). If
 you're on Arch Linux, have a look at their
 [GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
 
+When finished, run `$ butterflow -d` to print out a list of detected devices
+devices and to confirm that OpenCL was set up correctly.
+
 # Testing
 
-To test that Butterflow was built and set up successfully:
+Butterflow comes with tests. You can run them to see if Butterflow is set
+up and built correctly with this command:
 
 ```
-butterflow -d
 python setup.py test
 ```
