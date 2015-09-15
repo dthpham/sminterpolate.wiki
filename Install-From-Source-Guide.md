@@ -8,9 +8,13 @@ purposes.
 Butterflow is confirmed to be working under OS X Yosemite, Arch Linux,
 and Windows 10. It's possible to build Butterflow on different Linux
 distributions but support for them is limited.
+
 ## OS X
 
-First, install dependencies with [Homebrew](http://brew.sh/):
+These instructions will show you how to compile and build a development
+version of Butterflow using OS X's pre-installed Python.
+
+To begin, install dependencies with [Homebrew](http://brew.sh/):
 
 ```
 brew install pkg-config
