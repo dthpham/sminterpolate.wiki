@@ -1,5 +1,13 @@
 # Building
 
+Ideally, you should install Butterflow using a package manager. The
+instructions on this page are meant for those who wish to install Butterflow
+from source to have access to the latest version on Github or for development
+purposes.
+
+Butterflow is confirmed to be working under OS X Yosemite, Arch Linux,
+and Windows 10. It's possible to build Butterflow on different Linux
+distributions but support for them is limited.
 ## OS X
 
 First, install dependencies with [Homebrew](http://brew.sh/):
@@ -10,7 +18,7 @@ brew install ffmpeg --with-libvorbis --with-libass --with-libx265
 brew install opencv --with-ffmpeg
 ```
 
-Then install packages to set up a virtual environment:
+Install packages to set up a virtual environment:
 
 ```
 sudo easy_install pip
@@ -46,11 +54,12 @@ git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python2 butterflow
 cd butterflow
 source bin/activate
+# To pick up OpenCV
 echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/opencv.pth
 python setup.py develop
 ```
 
-# Setup OpenCL
+# Setting up OpenCL
 
 After installing the package, you still need to install at least one
 vendor-specific implementation of OpenCL that supports your hardware. No setup
@@ -72,3 +81,10 @@ up and built correctly with this command:
 ```
 python setup.py test
 ```
+
+# Installing outside of a virtual environment
+
+You can install Butterflow outside of a virtual environment by using the same
+commands from the Building section but you will need to omit all calls to
+virtualenv. Instead of running `$ python setup.py develop` do `$ python 
+setup.py install`. To uninstall run `$ pip uninstall butterflow`.
