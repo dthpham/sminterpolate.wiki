@@ -44,6 +44,11 @@ python setup.py develop
 butterflow -h
 ```
 
+No OpenCL set up is necessary on OS X because Apple provides support for
+it by default. You can run `$ butterflow -d` to print out a list of detected
+graphics devices. To run the included tests do `$ python setup.py tests`.
+Other than that, Butterflow is ready to be used.
+
 ## Arch Linux
 
 Begin by installing all the dependencies:
@@ -52,7 +57,7 @@ Begin by installing all the dependencies:
 sudo pacman -S python2-virtualenv python2-setuptools python2-numpy ocl-icd ffmpeg opencv
 ```
 
-Then:
+Then build Butterflow:
 
 ```
 git clone https://github.com/dthpham/butterflow.git
