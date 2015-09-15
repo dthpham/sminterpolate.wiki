@@ -46,7 +46,7 @@ butterflow -h
 
 No OpenCL set up is necessary on OS X because Apple provides support for
 it by default. You can run `$ butterflow -d` to print out a list of detected
-graphics devices. To run the included tests do `$ python setup.py tests`.
+graphics devices. To run the included tests do `$ python setup.py test`.
 Other than that, Butterflow is ready to be used.
 
 ## Arch Linux
