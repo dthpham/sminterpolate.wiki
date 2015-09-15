@@ -40,6 +40,8 @@ source bin/activate
 # every time you activate the virtual environment
 export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
 python setup.py develop
+# Run a quick test
+butterflow -h
 ```
 
 ## Arch Linux
@@ -47,8 +49,7 @@ python setup.py develop
 Begin by installing all the dependencies:
 
 ```
-sudo pacman -S python2-virtualenv python2-setuptools python2-numpy \
-ocl-icd ffmpeg opencv
+sudo pacman -S python2-virtualenv python2-setuptools python2-numpy ocl-icd ffmpeg opencv
 ```
 
 Then:
@@ -61,6 +62,8 @@ source bin/activate
 # To pick up OpenCV
 echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/opencv.pth
 python setup.py develop
+# Run a quick test
+butterflow -h
 ```
 
 # Setting up OpenCL
