@@ -2,8 +2,8 @@
 
 Ideally, you should install Butterflow using a package manager. The
 instructions on this page are meant for those who wish to install Butterflow
-from source in order to have access to the latest version on Github or for
-general development.
+from source and inside a virtual environment in order to have access to the latest
+version on Github or for general development.
 
 Butterflow has been successfully built and tested on several platforms including
 OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), and Arch Linux. Getting
@@ -187,7 +187,7 @@ read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo). If
 you're on Arch Linux, have a look at their
 [GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
 
-# System wide installation
+# Installation
 
 You can install Butterflow outside of a virtual environment by first exiting
 the virtualenv with `$ deactivate` and the running `$ python setup.py install`.
