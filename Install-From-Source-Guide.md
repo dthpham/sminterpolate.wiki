@@ -37,10 +37,15 @@ git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python butterflow
 cd butterflow
 source bin/activate
-# Add Homebrew's Python site packages to your PYTHONPATH to pick up the
-# cv2.so module. You can add this to your ~/.profile to avoid having to
-# do this every time you activate the virtual environment.
-export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
+echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-packages/opencv.pth
+# Alternatively, you can add Homebrew's Python site packages to your 
+# PYTHONPATH to pick up the cv2.so module:
+# export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
+#
+# You can add this to your ~/.profile to avoid having to do this every time you
+# activate the virtual environment. This would be useful if you plan on 
+# installing Butterflow system wide (though not recommended).
+# export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
 python setup.py develop
 ```
 
@@ -93,8 +98,8 @@ installing and using AMD's OpenCL library and ICD loader for Butterflow. Basic
 steps on how to do this can be found in this [link](http://wiki.tiker.net/OpenCLHowTo)
 but we'll also walk you through it here.
 
-So the first thing you should do is to download the driver
-from the [AMD website](http://support.amd.com/en-us/download/desktop?os=Linux+x86).
+The first thing you should do is to download the driver from the 
+[AMD website](http://support.amd.com/en-us/download/desktop?os=Linux+x86).
 I have version 15.9.
 
 Extract the driver package to a folder. Launch a terminal and `cd` into it.
@@ -106,15 +111,14 @@ TGT_DIR="/opt/amd-opencl-icd-15.9/lib"
 mkdir -p "$TGT_DIR"
 cp ./arch/x86_64/usr/lib64/* "$TGT_DIR"
 mkdir -p /etc/OpenCL/vendors
-sudo touch /etc/OpenCL/vendors/amd.icd
+touch /etc/OpenCL/vendors/amd.icd
 echo "$TGT_DIR/libamdocl64.so" > /etc/OpenCL/vendors/amd.icd
 ```
 
-Now add the location of the OpenCL library to `LD_LIBRARY_PATH` and test
-Butterflow:
+Now add the location of the OpenCL library to `LD_LIBRARY_PATH` (if you want
+to use AMD's OpenCL library at runtime) and test Butterflow:
 
 ```
-# If you want to use AMD's OpenCL library at runtime (probably not needed)
 export LD_LIBRARY_PATH=/opt/amd-opencl-icd-15.9/lib:$LD_LIBRARY_PATH
 butterflow -d
 python setup.py test
@@ -145,7 +149,9 @@ python setup.py develop
 
 You can run a quick test with `$ butterflow --version`. 
 
-When finished you still need to set up OpenCL. Proceed to the next section below.
+When finished you still need to set up OpenCL. Proceed to the next section
+below. When finished you can run the included tests with `$ python setup.py
+test`.
 
 # Setting up OpenCL
 
@@ -165,4 +171,4 @@ When finished, run `$ butterflow -d` to print out a list of detected devices.
 You can install Butterflow outside of a virtual environment by using the same
 commands from the [Building](#building) section but you will need to omit all 
 calls to `virtualenv`. Instead of running `$ python setup.py develop` do 
-`$ python  setup.py install`. To uninstall run `$ pip uninstall butterflow`.
+`$ python setup.py install`. To uninstall run `$ pip uninstall butterflow`.
