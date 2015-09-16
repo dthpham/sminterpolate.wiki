@@ -2,8 +2,8 @@
 
 Ideally, you should install Butterflow using a package manager. The
 instructions on this page are meant for those who wish to install Butterflow
-from source to have access to the latest version on Github or for general
-development.
+from source in order to have access to the latest version on Github or for
+general development.
 
 Butterflow has been successfully built and tested on several platforms including
 OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), and Arch Linux. Getting
@@ -23,48 +23,53 @@ brew install ffmpeg --with-libvorbis --with-libass --with-libx265
 brew install opencv --with-ffmpeg
 ```
 
-Install packages to set up a virtual environment:
+Then install packages that will be used to set up a virtual environment.
 
 ```
 sudo easy_install pip
 pip install virtualenv
 ```
 
-Finally build and install a development version of Butterflow:
+Finally build and install a development version of Butterflow.
 
 ```
 git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python butterflow
 cd butterflow
 source bin/activate
+# Pick up the cv2.so module
 echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-packages/opencv.pth
-# Alternatively, you can add Homebrew's Python site packages to your 
-# PYTHONPATH to pick up the cv2.so module:
+# Alternatively, you can add Homebrew's Python site-packages to your
+# PYTHONPATH to pick up the cv2.so module. Adding this permanently to your
+# would save you the trouble of having to set this every time you activate
+# the virtual environment.
 # export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
 #
-# You can add this to your ~/.profile to avoid having to do this every time you
-# activate the virtual environment. This would be useful if you plan on 
-# installing Butterflow system wide (not recommended).
 python setup.py develop
 ```
 
 Do a quick test with `$ butterflow --version`.
 
-No OpenCL set up is necessary on OS X because Apple provides support for
-it by default. You can run `$ butterflow -d` to print out a list of detected
-graphics devices. To run the included tests do `$ python setup.py test`.
-Other than that, Butterflow is ready to be used.
+Usually you would have to set up OpenCL at this point but that's not necessary
+necessary on OS X because Apple provides support for it by default. You can run
+`$ butterflow -d` to print out a list of detected graphics devices. If you're
+getting some errors it may because you don't have a compatible graphics device.
+See if your Mac is listed on Apple's [Mac computers that use OpenCL and OpenGL graphics](https://support.apple.com/en-us/HT202823) support
+page.
+
+You should run the included tests to ensure everything is set up properly with
+`$ python setup.py test`. Other than that, Butterflow is ready to be used.
 
 # Ubuntu
 
-These instructions will show you how to get Butterflow working under Ubuntu 
+These instructions will show you how to get Butterflow working under Ubuntu
 15.04. It's worthy to note that this version of Ubuntu brings back support for
-FFmpeg - which Butterflow depends on. Installing Butterflow will be more 
-difficult on older versions of Ubuntu because the package will not be readily
+FFmpeg - which Butterflow depends on. Installing Butterflow will be more
+difficult on older versions of Ubuntu because that package will not be readily
 available.
 
-First, begin by installing tools, development files, and a generic OpenCL
-library and headers.
+OK, begin by installing tools, development files, and a generic OpenCL library
+and headers.
 
 ```
 sudo apt-get install git virtualenv
@@ -77,53 +82,68 @@ sudo apt-get install ffmpeg
 After installing all the dependencies you can start building Butterflow:
 
 ```
-cd ~/Desktop
 git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python2 butterflow
 cd butterflow
 source bin/activate
+# Pick up the cv2.so module
 echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/opencv.pth
 python setup.py develop
 ```
 
-Run a quick test with `$ butterflow --version`.
+Do a quick test with `$ butterflow --version`.
 
-The next thing you will have to do is to set up OpenCL for your hardware. 
-General instructions on how to do that is available in the [Setting up OpenCL]
-(#setting-up-opencl) section below.
+The next thing you have to do is to set up OpenCL for your hardware. See the
+[Setting up OpenCL](#setting-up-opencl) section below for links that contain
+general instructions on how to do this.
 
-As an aside, if you're using an AMD or Intel device on Ubuntu, I recommend
-installing and using AMD's OpenCL library and ICD loader for Butterflow. Basic
-steps on how to do this can be found in this [link](http://wiki.tiker.net/OpenCLHowTo)
-but we'll also walk you through it here.
+### NVIDIA
 
-The first thing you should do is to download the driver from the 
+Ubuntu comes with several NVIDIA OpenCL ICDs that you can use. Run `$ apt-cahce
+search icd` for a list of options. The latest driver package is
+`nvidia-opencl-icd-346` and I recommend that you try installing that first. Test
+with `$ butterflow -d` then `$ python setup.py test`.
+
+### Intel or AMD
+
+If you're using an AMD or Intel device on Ubuntu, I recommend installing and
+using AMD's OpenCL library and ICD for Butterflow.
+
+To do this, the first thing you should do is to download the driver from the
 [AMD website](http://support.amd.com/en-us/download/desktop?os=Linux+x86).
-I have version 15.9.
+I have version 15.9
+(`amd-catalyst-15.9-linux-installer-15.201.1151-x86.x86_64.zip`).
 
-Extract the driver package to a folder. Launch a terminal and `cd` into it.
-Using a 64-bit machine as an example (the commands are slightly different on a 
+Extract the driver package to a folder. Launch a terminal and `cd` into it and
+then:
+
+```
+bash AMD-Catalyst-15.9-Linux-installer-*.run --extract .
+```
+
+Then using a 64-bit machine as an example (the commands are slightly different on a
 32-bit machine), do this:
 
 ```
 TGT_DIR="/opt/amd-opencl-icd-15.9/lib"
 mkdir -p "$TGT_DIR"
+# The "cp: omitting directory ... fglrx" warning is safe to ignore
 cp ./arch/x86_64/usr/lib64/* "$TGT_DIR"
 mkdir -p /etc/OpenCL/vendors
 touch /etc/OpenCL/vendors/amd.icd
+# Try adding the path with a text editor if this next command doesn't work
 echo "$TGT_DIR/libamdocl64.so" > /etc/OpenCL/vendors/amd.icd
 ```
 
 Now add the location of the OpenCL library to `LD_LIBRARY_PATH` (if you want
-to use AMD's OpenCL library at runtime) and test Butterflow:
+to use AMD's OpenCL library at runtime) and test Butterflow.
 
 ```
-export LD_LIBRARY_PATH=/opt/amd-opencl-icd-15.9/lib:$LD_LIBRARY_PATH
+# This isn't required:
+# export LD_LIBRARY_PATH=/opt/amd-opencl-icd-15.9/lib:$LD_LIBRARY_PATH
 butterflow -d
 python setup.py test
 ```
-
-Butterflow is now ready to be used.
 
 # Arch Linux
 
@@ -146,7 +166,7 @@ echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/opencv.pt
 python setup.py develop
 ```
 
-You can run a quick test with `$ butterflow --version`. 
+You can run a quick test with `$ butterflow --version`.
 
 When finished you still need to set up OpenCL. Luckily, doing this on Arch Linux
 can be easy as installing a package that supports your hardware. These are some
@@ -166,9 +186,6 @@ For additional information on how to satisfy the OpenCL requirements, please
 read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo). If
 you're on Arch Linux, have a look at their
 [GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
-
-When finished, you can run `$ butterflow -d` to print out a list of detected
-devices.
 
 # System wide installation
 
