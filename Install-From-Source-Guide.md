@@ -44,8 +44,7 @@ echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-package
 #
 # You can add this to your ~/.profile to avoid having to do this every time you
 # activate the virtual environment. This would be useful if you plan on 
-# installing Butterflow system wide (though not recommended).
-# export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
+# installing Butterflow system wide (not recommended).
 python setup.py develop
 ```
 
