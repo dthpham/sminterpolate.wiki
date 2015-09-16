@@ -1,4 +1,4 @@
-# Building
+# Introduction
 
 Ideally, you should install Butterflow using a package manager. The
 instructions on this page are meant for those who wish to install Butterflow
@@ -10,7 +10,7 @@ OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), and Arch Linux. Getting
 Butterflow to work on other Linux distributions is possible but support for
 them is limited.
 
-## OS X
+# OS X
 
 These instructions will show you how to compile and build a development
 version of Butterflow using OS X's pre-installed Python.
@@ -125,7 +125,7 @@ python setup.py test
 
 Butterflow is now ready to be used.
 
-## Arch Linux
+# Arch Linux
 
 First, install some tools to set up a virtual environment and dependencies.
 
@@ -148,26 +148,30 @@ python setup.py develop
 
 You can run a quick test with `$ butterflow --version`. 
 
-When finished you still need to set up OpenCL. Proceed to the next section
-below. When finished you can run the included tests with `$ python setup.py
+When finished you still need to set up OpenCL. Luckily, doing this on Arch Linux
+can be easy as installing a package that supports your hardware. These are some
+recommended packages:
+
+* `intel-opencl-runtime: Intel processor device support`
+* `opencl-nvidia: NVIDIA device support`
+* `amdapp-sdk: AMD device suppport`
+
+Try installing one of those packages and then test with `$ butterflow -d`.
+When finished you can run the included tests with `$ python setup.py
 test`.
 
 # Setting up OpenCL
-
-After installing the package, you still need to install at least one
-vendor-specific implementation of OpenCL that supports your hardware. No setup
-is necessary on OS X because OpenCL support is provided by default.
 
 For additional information on how to satisfy the OpenCL requirements, please
 read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo). If
 you're on Arch Linux, have a look at their
 [GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
 
-When finished, run `$ butterflow -d` to print out a list of detected devices.
+When finished, you can run `$ butterflow -d` to print out a list of detected
+devices.
 
 # System wide installation
 
-You can install Butterflow outside of a virtual environment by using the same
-commands from the [Building](#building) section but you will need to omit all 
-calls to `virtualenv`. Instead of running `$ python setup.py develop` do 
-`$ python setup.py install`. To uninstall run `$ pip uninstall butterflow`.
+You can install Butterflow outside of a virtual environment by first exiting
+the virtualenv with `$ deactivate` and the running `$ python setup.py install`.
+To uninstall run `$ pip uninstall butterflow`.
