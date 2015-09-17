@@ -2,8 +2,8 @@
 
 Ideally, you should install Butterflow using a package manager. The
 instructions on this page are meant for those who wish to install Butterflow
-from source and inside a virtual environment in order to have access to the latest
-version on Github or for general development.
+from source and inside a virtual environment in order to have access to the
+latest version on Github or for general development.
 
 Butterflow has been successfully built and tested on several platforms including
 OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), and Arch Linux. Getting
@@ -15,7 +15,7 @@ them is limited.
 These instructions will show you how to compile and build a development
 version of Butterflow using OS X's pre-installed Python.
 
-To begin, install dependencies with [Homebrew](http://brew.sh/):
+To begin, install dependencies with [Homebrew](http://brew.sh/).
 
 ```
 brew install pkg-config
@@ -54,11 +54,14 @@ Usually you would have to set up OpenCL at this point but that's not necessary
 necessary on OS X because Apple provides support for it by default. You can run
 `$ butterflow -d` to print out a list of detected graphics devices. If you're
 getting some errors it may because you don't have a compatible graphics device.
-See if your Mac is listed on Apple's [Mac computers that use OpenCL and OpenGL graphics](https://support.apple.com/en-us/HT202823) support
-page.
+See if your Mac is listed on Apple's
+[Mac computers that use OpenCL and OpenGL graphics](https://support.apple.com/en-us/HT202823)
+support page.
 
 You should run the included tests to ensure everything is set up properly with
-`$ python setup.py test`. Other than that, Butterflow is ready to be used.
+`$ python setup.py test`.
+
+Other than that, Butterflow is ready to be used.
 
 # Ubuntu
 
@@ -68,7 +71,7 @@ FFmpeg - which Butterflow depends on. Installing Butterflow will be more
 difficult on older versions of Ubuntu because that package will not be readily
 available.
 
-OK, begin by installing tools, development files, and a generic OpenCL library
+Begin by installing tools, development files, and a generic OpenCL library
 and headers.
 
 ```
@@ -79,7 +82,7 @@ sudo apt-get install libopencv-dev python-opencv
 sudo apt-get install ffmpeg
 ```
 
-After installing all the dependencies you can start building Butterflow:
+Now you can start compiling and installing Butterflow.
 
 ```
 git clone https://github.com/dthpham/butterflow.git
@@ -91,18 +94,19 @@ echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/opencv.pth
 python setup.py develop
 ```
 
-Do a quick test with `$ butterflow --version`.
+Do a quick test with `$ butterflow -V`.
 
 The next thing you have to do is to set up OpenCL for your hardware. See the
 [Setting up OpenCL](#setting-up-opencl) section below for links that contain
-general instructions on how to do this.
+general instructions on how to do this. Details specific to Ubuntu are included
+in the following sections.
 
 ### NVIDIA
 
 Ubuntu comes with several NVIDIA OpenCL ICDs that you can use. Run `$ apt-cahce
 search icd` for a list of options. The latest driver package is
 `nvidia-opencl-icd-346` and I recommend that you try installing that first. Test
-with `$ butterflow -d` then `$ python setup.py test`.
+with `$ butterflow -d` and then `$ python setup.py test`.
 
 ### Intel or AMD
 
@@ -111,18 +115,18 @@ using AMD's OpenCL library and ICD for Butterflow.
 
 To do this, the first thing you should do is to download the driver from the
 [AMD website](http://support.amd.com/en-us/download/desktop?os=Linux+x86).
-I have version 15.9
+We're going to use version 15.9 as an example
 (`amd-catalyst-15.9-linux-installer-15.201.1151-x86.x86_64.zip`).
 
 Extract the driver package to a folder. Launch a terminal and `cd` into it and
-then:
+run:
 
 ```
 bash AMD-Catalyst-15.9-Linux-installer-*.run --extract .
 ```
 
-Then using a 64-bit machine as an example (the commands are slightly different on a
-32-bit machine), do this:
+Then using a 64-bit machine as an example (the commands are slightly different
+on a 32-bit machine):
 
 ```
 TGT_DIR="/opt/amd-opencl-icd-15.9/lib"
@@ -131,7 +135,8 @@ mkdir -p "$TGT_DIR"
 cp ./arch/x86_64/usr/lib64/* "$TGT_DIR"
 mkdir -p /etc/OpenCL/vendors
 touch /etc/OpenCL/vendors/amd.icd
-# Try adding the path with a text editor if this next command doesn't work
+# Try adding the full path of libamocl64.so to amd.icd with a text editor if
+# this next command doesn't work
 echo "$TGT_DIR/libamdocl64.so" > /etc/OpenCL/vendors/amd.icd
 ```
 
@@ -155,7 +160,7 @@ sudo pacman -S python2-setuptools python2-virtualenv python2-numpy
 sudo pacman -S ocl-icd opencv ffmpeg
 ```
 
-You are now ready to build Butterflow:
+You are now ready to build Butterflow.
 
 ```
 git clone https://github.com/dthpham/butterflow.git
@@ -166,18 +171,21 @@ echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/opencv.pt
 python setup.py develop
 ```
 
-You can run a quick test with `$ butterflow --version`.
+Do a quick test with `$ butterflow -V`.
 
 When finished you still need to set up OpenCL. Luckily, doing this on Arch Linux
-can be easy as installing a package that supports your hardware. These are some
-recommended packages:
+can be easy as just installing a package that supports your hardware. These are
+some suggested packages:
 
-* `intel-opencl-runtime: Intel processor device support`
-* `opencl-nvidia: NVIDIA device support`
-* `amdapp-sdk: AMD device suppport`
+* [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/)
+for Intel processor device support
+* [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/)
+for NVIDIA device support
+* [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/)
+for AMD & Intel device support
 
-Try installing one of those packages and then test with `$ butterflow -d`.
-When finished you can run the included tests with `$ python setup.py
+Try installing one of those packages and then checking if your device was detected
+with `$ butterflow -d` and then run the included tests with `$ python setup.py
 test`.
 
 # Setting up OpenCL
