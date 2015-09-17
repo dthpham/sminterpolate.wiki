@@ -7,8 +7,8 @@ latest version on Github or for general development.
 
 Butterflow has been successfully built and tested on several platforms including
 OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), and Arch Linux. Getting
-Butterflow to work on other Linux distributions is possible but support for
-them is limited.
+Butterflow to work on other Linux distributions is possible but support for them
+is limited.
 
 # OS X
 
@@ -38,13 +38,12 @@ virtualenv -p /usr/bin/python butterflow
 cd butterflow
 source bin/activate
 # Pick up the cv2.so module
-echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-packages/opencv.pth
+echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-packages/cv.pth
 # Alternatively, you can add Homebrew's Python site-packages to your
 # PYTHONPATH to pick up the cv2.so module. Adding this permanently to your
 # would save you the trouble of having to set this every time you activate
 # the virtual environment.
 # export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
-#
 python setup.py develop
 ```
 
@@ -75,11 +74,8 @@ Begin by installing tools, development files, and a generic OpenCL library
 and headers.
 
 ```
-sudo apt-get install git virtualenv
-sudo apt-get install python-dev
-sudo apt-get install ocl-icd-opencl-dev
-sudo apt-get install libopencv-dev python-opencv
-sudo apt-get install ffmpeg
+sudo apt-get install git virtualenv python-dev ocl-icd-opencl-dev \
+libopencv-dev python-opencv ffmpeg
 ```
 
 Now you can start compiling and installing Butterflow.
@@ -89,8 +85,7 @@ git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python2 butterflow
 cd butterflow
 source bin/activate
-# Pick up the cv2.so module
-echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/opencv.pth
+echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/cv.pth
 python setup.py develop
 ```
 
@@ -101,14 +96,15 @@ The next thing you have to do is to set up OpenCL for your hardware. See the
 general instructions on how to do this. Details specific to Ubuntu are included
 in the following sections.
 
-### NVIDIA
+## NVIDIA
 
 Ubuntu comes with several NVIDIA OpenCL ICDs that you can use. Run `$ apt-cahce
 search icd` for a list of options. The latest driver package is
-`nvidia-opencl-icd-346` and I recommend that you try installing that first. Test
-with `$ butterflow -d` and then `$ python setup.py test`.
+[`nvidia-opencl-icd-346`](http://packages.ubuntu.com/vivid/amd64/misc/nvidia-opencl-icd-346)
+and I recommend that you try installing that first. Test with `$ butterflow -d`
+and then `$ python setup.py test`.
 
-### Intel or AMD
+## Intel or AMD
 
 If you're using an AMD or Intel device on Ubuntu, I recommend installing and
 using AMD's OpenCL library and ICD for Butterflow.
@@ -150,39 +146,77 @@ butterflow -d
 python setup.py test
 ```
 
-# Arch Linux
+# Debian
 
-First, install some tools to set up a virtual environment and dependencies.
+*Warning: This section is unconfirmed.*
+
+Begin by addding `contrib` and `non-free` components to your
+`/etc/apt/sources.list`.
 
 ```
-sudo pacman -S git
-sudo pacman -S python2-setuptools python2-virtualenv python2-numpy
-sudo pacman -S ocl-icd opencv ffmpeg
+# Add `contrib` and `non-free` to all default repos
+deb <repos> jessie main contrib non-free
+deb-src <repos> jessie main contrib non-free
 ```
 
-You are now ready to build Butterflow.
+Then install dependencies.
+
+```
+sudo apt-get install build-essential git python-virtualenv python-dev \
+python-setuptools libopencv-dev python-opencv ocl-icd-opencl-dev \
+libgl1-mesa-dev libav-tools x264 libvorbisfile3
+```
+
+Finally, build and install Butterflow.
 
 ```
 git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python2 butterflow
 cd butterflow
 source bin/activate
-echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/opencv.pth
+echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/cv.pth
+python setup.py develop
+```
+
+Now you have to install at least one installable client driver (ICD) for OpenCL
+that supports your hardware. These are some suggested packages:
+
+* [`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd): For NVIDIA device support
+* [`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd): For AMD and Intel device support
+
+Once finished, run `$ butterflow -d` and `$ python setup.py test` to test.
+
+# Arch Linux
+
+First install all the dependencies.
+
+```
+sudo pacman -S git python2-setuptools python2-virtualenv python2-numpy ocl-icd \
+opencv ffmpeg
+```
+
+Then build and install Butterflow.
+
+```
+git clone https://github.com/dthpham/butterflow.git
+virtualenv -p /usr/bin/python2 butterflow
+cd butterflow
+source bin/activate
+echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/cv.pth
 python setup.py develop
 ```
 
 Do a quick test with `$ butterflow -V`.
 
-When finished you still need to set up OpenCL. Luckily, doing this on Arch Linux
-can be easy as just installing a package that supports your hardware. These are
-some suggested packages:
+Now you have to install at least one installable client driver (ICD) for OpenCL
+that  supports your hardware. These are some suggested packages:
 
-* [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/)
-for Intel processor device support
-* [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/)
-for NVIDIA device support
-* [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/)
-for AMD & Intel device support
+* [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/):
+For Intel processor device support
+* [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/):
+For NVIDIA device support
+* [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/):
+For AMD & Intel device support
 
 Try installing one of those packages and then checking if your device was detected
 with `$ butterflow -d` and then run the included tests with `$ python setup.py
