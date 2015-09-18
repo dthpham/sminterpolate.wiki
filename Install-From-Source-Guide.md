@@ -148,23 +148,12 @@ python setup.py test
 
 # Debian
 
-*Warning: This section is unconfirmed.*
-
-Begin by addding `contrib` and `non-free` components to your
-`/etc/apt/sources.list`.
-
-```
-# Add `contrib` and `non-free` to all default repos
-deb <repos> jessie main contrib non-free
-deb-src <repos> jessie main contrib non-free
-```
-
-Then install dependencies.
+Begin by installing dependencies.
 
 ```
 sudo apt-get install build-essential git python-virtualenv python-dev \
 python-setuptools libopencv-dev python-opencv ocl-icd-opencl-dev \
-libgl1-mesa-dev libav-tools x264 libvorbisfile3
+libgl1-mesa-dev libav-tools x264
 ```
 
 Finally, build and install Butterflow.
@@ -179,10 +168,26 @@ python setup.py develop
 ```
 
 Now you have to install at least one installable client driver (ICD) for OpenCL
-that supports your hardware. These are some suggested packages:
+that supports your hardware.
+
+Begin by adding `contrib` and `non-free` components to your
+`/etc/apt/sources.list`.
+
+```
+# Add `contrib` and `non-free` to all default repos
+deb <repos> jessie main contrib non-free
+deb-src <repos> jessie main contrib non-free
+```
+
+Then refresh your package list with `$ sudo apt-get update`.
+
+Now try installing one of these suggested packages:
 
 * [`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd): For NVIDIA device support
 * [`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd): For AMD and Intel device support
+
+More ICDs are available in the official repos. Search for them with `$ apt-cache
+search icd`.
 
 Once finished, run `$ butterflow -d` and `$ python setup.py test` to test.
 
@@ -192,14 +197,14 @@ First install all the dependencies.
 
 ```
 sudo pacman -S git python2-setuptools python2-virtualenv python2-numpy ocl-icd \
-opencv ffmpeg
+opencl-headers opencv ffmpeg
 ```
 
 Then build and install Butterflow.
 
 ```
 git clone https://github.com/dthpham/butterflow.git
-virtualenv -p /usr/bin/python2 butterflow
+virtualenv2 -p /usr/bin/python2 butterflow
 cd butterflow
 source bin/activate
 echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/cv.pth
