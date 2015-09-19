@@ -36,10 +36,6 @@ butterflow -s a=1.5,b=2,dur=3 [video]
 
 Slowmo a 2s region to a target frame rate of 500fps.
 
-```
-butterflow -s a=2,b=4,fps=500 [video]
-```
-
 
 # Multiple regions
 
