@@ -83,13 +83,14 @@ python setup.py develop
 
 Do a quick test with `$ butterflow --version`.
 
-Now you have to install an ICD for OpenCL that works with your hardware. See
-[Setting up OpenCL](#setting-up-opencl) for links with general instructions.
-Details specific to Ubuntu are included in the following sections.
+Now you have to install at least one installable client driver (ICD) for OpenCL
+that works with your hardware. See [Setting up OpenCL](#setting-up-opencl) for
+links with general instructions. Details specific to Ubuntu are included in the
+following sections.
 
 ## Nvidia
 
-Install these packages to get OpenCL working with NVIDIA drivers:
+Install these packages to get OpenCL working with Nvidia drivers:
 
 ```
 sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-opencl-dev nvidia-modprobe
@@ -193,7 +194,8 @@ echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/butterflow
 python setup.py develop
 ```
 
-Now you have to install at least one ICD for OpenCL that supports your hardware.
+Now you have to install at least one installable client driver (ICD) for OpenCL
+that works with your hardware.
 
 Begin by adding `non-free` components to `/etc/apt/sources.list`.
 
@@ -206,7 +208,7 @@ Then refresh your package list with `$ sudo apt-get update`.
 
 Now try installing one of these suggested packages:
 
-* [`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd): For NVIDIA device support
+* [`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd): For Nvidia device support
 * [`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd): For AMD and Intel device support
 
 More ICDs are available in the official repos. Search for them with `$ apt-cache
@@ -237,12 +239,12 @@ python setup.py develop
 Do a quick test with `$ butterflow --version`.
 
 Now you have to install at least one installable client driver (ICD) for OpenCL
-that  supports your hardware. These are some suggested packages:
+that works with your hardware. These are some suggested packages:
 
 * [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/):
 For Intel processor device support
 * [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/):
-For NVIDIA device support
+For Nvidia device support
 * [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/):
 For AMD & Intel device support
 
