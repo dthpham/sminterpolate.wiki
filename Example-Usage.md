@@ -8,11 +8,6 @@ butterflow -r 120 [video]
 
 # Slow motion
 
-Slowmo a video with a target frame rate of 500fps.
-```
-butterflow -s full,fps=500 [video]
-```
-
 Slowmo a video to 0.25x speed.
 
 ```
