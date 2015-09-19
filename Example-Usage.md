@@ -1,4 +1,4 @@
-# Basic motion interpolation
+# Motion Interpolation
 
 Increase a video's frame rate to 120fps.
 
@@ -33,9 +33,6 @@ Slowmo a 0.5s region to be 3s long.
 ```
 butterflow -s a=1.5,b=2,dur=3 [video]
 ```
-
-Slowmo a 2s region to a target frame rate of 500fps.
-
 
 # Multiple regions
 
