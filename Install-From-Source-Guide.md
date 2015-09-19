@@ -2,8 +2,7 @@
 
 The instructions on this page are for those who want to work on the code, need
 to have access to a specific version of Butterflow, or want to build on a
-platform that doesn't have a package available yet. But ideally, you should try
-to install Butterflow using a package manager if you can.
+platform that doesn't have a package available yet.
 
 Butterflow has been successfully built and tested on several platforms including
 OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), Debian 8.2 (Jessie), and
