@@ -17,8 +17,8 @@ version of Butterflow using OS X's pre-installed Python.
 To begin, install dependencies with [Homebrew](http://brew.sh/).
 
 ```
-brew install ffmpeg --with-libvorbis --with-libass --with-libx265
-brew install opencv --with-ffmpeg
+brew install ffmpeg
+brew install opencv --with-ffmpeg --with-opengl
 ```
 
 Then install packages that will be used to set up a virtual environment.
