@@ -1,8 +1,3 @@
-# Requirements
-
-At minimum, you will need to have a `FULL_PROFILE` device that supports OpenCL 1.2 or higher.
-
-
 # Ubuntu
 
 ## Nvidia
