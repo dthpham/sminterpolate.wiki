@@ -2,13 +2,13 @@
 
 Butterflow has been successfully built and tested on several platforms including
 OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), Debian 8.2 (Jessie), and
-Arch Linux. Getting Butterflow to work on other Linux distributions is possible
-but support is limited.
+Arch Linux. Getting Butterflow to work on other Linux distributions may be
+possible but expect support to be limited.
 
 # OS X
 
-These instructions will show you how to compile and build a development
-version of Butterflow using OS X's pre-installed Python.
+These instructions will show you how to compile and build a development version
+of Butterflow using OS X's pre-installed Python.
 
 To begin, install dependencies with [Homebrew](http://brew.sh/).
 
@@ -40,16 +40,17 @@ echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-package
 python setup.py develop
 ```
 
-Do a quick test with `butterflow --version`.
-
-Run `butterflow -d` to print out a list of detected OpenCL devices. If
-you encounter an error it may be because you don't have a compatible graphics device.
+Luckily Apple provides support for OpenCL by default on all newer Macs so you
+will be able to take advantage of some accelerated methods without having to set
+anything up. Try running `butterflow -d` to print out a list of detected OpenCL
+devices. If you encounter an error it may be because you don't have a
+[compatible graphics device](https://github.com/dthpham/butterflow/wiki/Setting-up-OpenCL#minimum-device-requirements).
 Double check to see if your Mac is listed on Apple's
 [Mac computers that use OpenCL and OpenGL graphics](https://support.apple.com/en-us/HT202823)
-support page.
+support page. Remember that you can always revert to using the software
+rendering mode with the `-sw` flag.
 
-Lastly, run the included tests to ensure everything is set up properly with
-`python setup.py test`. Other than that, Butterflow is ready to be used.
+Other than that, Butterflow is ready to be used.
 
 # Ubuntu
 
@@ -76,71 +77,11 @@ echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/butterflow
 python setup.py develop
 ```
 
-Do a quick test with `butterflow --version`.
-
-Now you have to install at least one installable client driver (ICD) for OpenCL
-that works with your hardware. See [Setting up OpenCL](#setting-up-opencl) for
-links with general instructions. Details specific to Ubuntu are included in the
-following sections.
-
-## Nvidia
-
-Install these packages to get OpenCL working with Nvidia drivers:
-
-```
-sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-opencl-dev nvidia-modprobe
-sudo apt-get install nvidia-opencl-icd-346
-```
-
-Test to see if your GPU is getting picked up with `butterflow -d` and then run
-`python setup.py test` to test.
-
-## Intel or AMD
-
-I recommend installing and using AMD's OpenCL library and ICD if you're using an
-Intel or AMD device.
-
-To do this, download the driver from the [AMD website](http://support.amd.com/en-us/download/desktop?os=Linux+x86).
-We're going to use version 15.9 as an example
-(`amd-catalyst-15.9-linux-installer-15.201.1151-x86.x86_64.zip`).
-
-Extract the driver package to a folder. Launch a terminal and `cd` into it and
-run:
-
-```
-bash AMD-Catalyst-15.9-Linux-installer-*.run --extract .
-```
-
-Then using a 64-bit machine as an example (the commands are slightly different
-on a 32-bit machine):
-
-```
-TGT_DIR="/opt/amd-opencl-icd-15.9/lib"
-mkdir -p "$TGT_DIR"
-# The "cp: omitting directory ... fglrx" warning is safe to ignore
-cp ./arch/x86_64/usr/lib64/* "$TGT_DIR"
-mkdir -p /etc/OpenCL/vendors
-touch /etc/OpenCL/vendors/amd.icd
-# Try adding the full path of libamocl64.so to amd.icd with a text editor if
-# this next command doesn't work
-echo "$TGT_DIR/libamdocl64.so" > /etc/OpenCL/vendors/amd.icd
-```
-
-Now test Butterflow.
-
-```
-# Add the location of the OpenCL library to LD_LIBRARY_PATH If you want to
-# use AMD's OpenCL library at runtime. This isn't required:
-# export LD_LIBRARY_PATH=/opt/amd-opencl-icd-15.9/lib:$LD_LIBRARY_PATH
-butterflow -d
-python setup.py test
-```
-
 # Debian
 
-Begin by installing FFmpeg (the following instructions are adapted from this [guide](https://www.assetbank.co.uk/support/documentation/install/ffmpeg-debian-squeeze/ffmpeg-debian-jessie/).
+Begin by installing FFmpeg. The following instructions are adapted from this [guide](https://www.assetbank.co.uk/support/documentation/install/ffmpeg-debian-squeeze/ffmpeg-debian-jessie/).
 This [gist](https://gist.github.com/holms/7009218) is a tad more comprehensive
-and will show you how to make a package that you can manage with `apt-get`).
+and will show you how to make a package that you can manage with `apt-get`.
 
 First add the multimedia source to bottom of `/etc/apt/sources.list`.
 
@@ -149,7 +90,7 @@ deb http://www.deb-multimedia.org jessie main non-free
 deb-src http://www.deb-multimedia.org jessie main non-free
 ```
 
-Update your package list and keyring.
+Now update your package list and keyring.
 
 ```
 sudo apt-get update
@@ -157,8 +98,8 @@ sudo apt-get install deb-multimedia-keyring
 sudo apt-get update
 ```
 
-Download the latest package of FFmpeg from their [homepage](http://ffmpeg.org/releases/).
-Extract it to a folder, `cd` into it and run:
+Download the latest package of FFmpeg from their [homepage](http://ffmpeg.org/releases/). Extract it to a folder, `cd` into it
+and run:
 
 ```
 sudo apt-get install build-essential libmp3lame-dev libvorbis-dev libtheora-dev libspeex-dev yasm pkg-config libfaac-dev libopenjpeg-dev libx264-dev
@@ -167,7 +108,7 @@ make
 sudo make install
 ```
 
-Install other dependencies.
+Install all other dependencies.
 
 ```
 sudo apt-get install build-essential git python-virtualenv python-dev python-setuptools libopencv-dev python-opencv ocl-icd-opencl-dev libgl1-mesa-dev x264
@@ -184,23 +125,6 @@ echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/butterflow
 python setup.py develop
 ```
 
-Now you have to install at least one installable client driver (ICD) for OpenCL
-that works with your hardware. Begin by adding `non-free` components to 
-`/etc/apt/sources.list`.
-
-```
-deb <repos> jessie main non-free
-deb-src <repos> jessie main non-free
-```
-
-Then refresh your package list with `sudo apt-get update`. Now try installing
-[`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd) or
-[`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd) if you
-have an Intel or AMD device. More ICDs are available in the official
-repositories. Search for them with `apt-cache search icd`.
-
-When finished, run `butterflow -d` and `python setup.py test` to test.
-
 # Arch Linux
 
 First install all the dependencies.
@@ -209,7 +133,7 @@ First install all the dependencies.
 sudo pacman -S git python2-setuptools python2-virtualenv python2-numpy ocl-icd opencl-headers opencv ffmpeg
 ```
 
-Then build and install Butterflow.
+Now build and install Butterflow.
 
 ```
 git clone https://github.com/dthpham/butterflow.git
@@ -220,24 +144,19 @@ echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/butterflo
 python setup.py develop
 ```
 
-Do a quick test with `butterflow --version`.
+# OpenCL Acceleration
 
-Now you have to install at least one installable client driver (ICD) for OpenCL
-that works with your hardware. Try installing [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/), [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/),
- or [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/). Note that
-the AMD package provides support for both AMD and Intel devices.
+Refer to the [Setting up OpenCL](https://github.com/dthpham/butterflow/wiki/Setting-up-OpenCL)
+wiki page for details on how to take advantage of hardware acceleration with
+OpenCL.
 
-Check if your device is detected with `butterflow -d` and then test with
-`python setup.py test`.
+# Testing
 
-# Setting up OpenCL
+You can run a suite of tests against Butterflow to ensure everything is set
+up properly with `python setup.py test` or just `nosetests` if you have [
+nose](https://nose.readthedocs.org/en/latest/) installed.
 
-For additional information on how to satisfy the OpenCL requirements, please
-read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo). If
-you're on Arch Linux, have a look at their
-[GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
-
-# Installation
+# Installing
 
 You can install Butterflow outside of a virtual environment by first exiting
 the virtualenv with `deactivate` and the running `python setup.py install`.
