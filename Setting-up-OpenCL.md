@@ -1,25 +1,25 @@
 # Minimum Device Requirements
 
-At minimum, you will need to have a `FULL_PROFILE` device that supports
-OpenCL 1.2 or higher and have an installable client driver (ICD) for
-OpenCL installed that works with your hardware.
+At minimum, you will need to have a `FULL_PROFILE` device that supports OpenCL 1.2 or higher.
 
 
 # Ubuntu
 
 ## Nvidia
 
-Install these packages:
+First, install these packages:
 
 ```
 sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-opencl-dev nvidia-modprobe
 sudo apt-get install nvidia-opencl-icd-346
 ```
 
+Now test to see if your GPU is getting picked up with `butterflow -d`.
+
 ## Intel or AMD
 
-I recommend installing and using AMD's OpenCL library and ICD if you're using an
-Intel or AMD device.
+I recommend installing and using AMD's OpenCL library and ICD if you're using
+an Intel or AMD device.
 
 To do this, download the driver from the [AMD website](http://support.amd.com/en-us/download/desktop?os=Linux+x86).
 We're going to use version 15.9 as an example
@@ -47,9 +47,18 @@ touch /etc/OpenCL/vendors/amd.icd
 echo "$TGT_DIR/libamdocl64.so" > /etc/OpenCL/vendors/amd.icd
 ```
 
+Now test Butterflow.
+
+```
+# Add the location of the OpenCL library to LD_LIBRARY_PATH If you want to
+# use AMD's OpenCL library at runtime. This isn't required:
+# export LD_LIBRARY_PATH=/opt/amd-opencl-icd-15.9/lib:$LD_LIBRARY_PATH
+butterflow -d
+```
+
 # Debian
 
-Begin by adding `non-free` components to  `/etc/apt/sources.list`.
+Begin by adding `non-free` components to `/etc/apt/sources.list`.
 
 ```
 deb <repos> jessie main non-free
@@ -62,8 +71,13 @@ Then refresh your package list with `sudo apt-get update`. Now try installing
 have an Intel or AMD device. More ICDs are available in the official
 repositories. Search for them with `apt-cache search icd`.
 
+Now see if your device is getting picked up with `butterflow -d`.
+
 # Arch Linux
 
-Try installing [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/), [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/),
- or [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/). Note that
+Try installing [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/),
+[`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/),
+or [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/). Note that
 the AMD package provides support for both AMD and Intel devices.
+
+Now see if your device is getting picked up with `butterflow -d`.
