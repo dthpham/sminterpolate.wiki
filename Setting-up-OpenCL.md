@@ -1,4 +1,4 @@
-# Minimum Device Requirements
+# Requirements
 
 At minimum, you will need to have a `FULL_PROFILE` device that supports OpenCL 1.2 or higher.
 
@@ -7,7 +7,7 @@ At minimum, you will need to have a `FULL_PROFILE` device that supports OpenCL 1
 
 ## Nvidia
 
-First, install these packages:
+Install these packages:
 
 ```
 sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-opencl-dev nvidia-modprobe
@@ -67,9 +67,9 @@ deb-src <repos> jessie main non-free
 
 Then refresh your package list with `sudo apt-get update`. Now try installing
 [`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd) or
-[`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd) if you
-have an Intel or AMD device. More ICDs are available in the official
-repositories. Search for them with `apt-cache search icd`.
+[`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd). More
+ICDs are available in the official repositories. Search for them with
+`apt-cache search icd`.
 
 Now see if your device is getting picked up with `butterflow -d`.
 
