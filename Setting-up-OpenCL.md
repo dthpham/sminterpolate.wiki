@@ -1,3 +1,15 @@
+# Introduction
+
+In general, setting up OpenCL only requires you to install an installable
+client driver (ICD) package that supports your hardware. Note that, at minimum,
+you need to have a `FULL_PROFILE` device that supports OpenCL 1.2 or higher to
+do hardware accelerated rendering with Butterflow.
+
+# OS X
+
+No setup is necessary because support is provided by default on nearly all
+newer Macs. Run `butterflow -d` to print out a list of detected devices.
+
 # Ubuntu
 
 ## Nvidia
