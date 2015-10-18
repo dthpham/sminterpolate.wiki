@@ -5,6 +5,11 @@ client driver (ICD) package that supports your hardware. Note that, at minimum,
 you need to have a `FULL_PROFILE` device that supports OpenCL 1.2 or higher to
 do hardware accelerated rendering with Butterflow.
 
+This is not a definitive guide. For additional information on how to satisfy the
+OpenCL requirements, please read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo).
+If you're on Arch Linux, have a look at their 
+[GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
+
 # OS X
 
 No setup is necessary because support is provided by default on nearly all
