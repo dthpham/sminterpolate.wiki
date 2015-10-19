@@ -29,8 +29,8 @@ support page.
 Install these packages:
 
 ```
-sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-opencl-dev nvidia-modprobe
-sudo apt-get install nvidia-opencl-icd-346
+sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-modprobe
+sudo apt-get install nvidia-opencl-dev nvidia-opencl-icd-346
 ```
 
 Manually set Ubuntu to use the proprietary Nvidia 346 drivers via the
@@ -101,7 +101,7 @@ are available in the official repositories. Search for them with
 
 # Arch Linux
 
-Try installing [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/),
-[`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/),
+Try installing [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/),
+[`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/),
 or [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/). Note that
 the AMD package provides support for both AMD and Intel devices.
