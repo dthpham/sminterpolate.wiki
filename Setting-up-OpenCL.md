@@ -16,7 +16,9 @@ When finished, you can run `butterflow -d` to print a list of detected devices.
 
 Luckily Apple provides support for OpenCL by default on all newer Macs so you
 will be able to take advantage of hardware acceleration without having to set
-anything up. If you encounter an error that you suspect is related to OpenCL
+anything up.
+
+If you encounter an error that you suspect is related to OpenCL
 it may be because you don't have a compatible graphics device. Double check to
 see if your Mac is listed on Apple's
 [Mac computers that use OpenCL and OpenGL graphics](https://support.apple.com/en-us/HT202823)
@@ -92,15 +94,23 @@ Refresh your package list.
 sudo apt-get update
 ```
 
-Now install [`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd)
-or [`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd). Note
-that the AMD package provides support for both AMD and Intel devices. More ICDs
-are available in the official repositories. Search for them with
-`apt-cache search icd`.
+Now install a client driver:
+
+```
+# Pick a package
+# Note: the AMD package provides support for both AMD and Intel devices
+# apt-get install nvidia-opencl-icd
+# apt-get install amd-opencl-icd
+```
 
 # Arch Linux
 
-Try installing [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/),
-[`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel-opencl-runtime/),
-or [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/). Note that
-the AMD package provides support for both AMD and Intel devices.
+Install a client driver:
+
+```
+# Pick a package
+# Note: the AMD package provides support for both AMD and Intel devices
+# sudo pacman -S opencl-nvidia
+# sudo yaourt -S intel-opencl-runtime
+# sudo yaourt -S amdapp-sdk
+```
