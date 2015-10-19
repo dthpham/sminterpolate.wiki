@@ -12,6 +12,9 @@ If you're on Arch Linux, have a look at their
 
 When finished, you can run `butterflow -d` to print a list of detected devices.
 
+Butterflow will automatically pick the fastest rendering method possible but
+you can still force it to use software rendering with the `-sw` flag.
+
 # OS X
 
 Luckily Apple provides support for OpenCL by default on all newer Macs so you
