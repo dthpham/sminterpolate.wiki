@@ -29,8 +29,7 @@ support page.
 Install these packages:
 
 ```
-sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-modprobe
-sudo apt-get install nvidia-opencl-dev nvidia-opencl-icd-346
+sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-modprobe nvidia-opencl-dev nvidia-opencl-icd-346
 ```
 
 Manually set Ubuntu to use the proprietary Nvidia 346 drivers via the
