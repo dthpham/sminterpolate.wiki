@@ -1,19 +1,26 @@
 # Introduction
 
-In general, setting up OpenCL only requires you to install an installable
-client driver (ICD) package that supports your hardware. Note that, at minimum,
-you need to have a `FULL_PROFILE` device that supports OpenCL 1.2 or higher to
-do hardware accelerated rendering with Butterflow.
+In general, setting up OpenCL only requires that you to install at least one
+vendor-specific OpenCL implementation package that supports your hardware. At
+minimum you need to have a `FULL_PROFILE` device that supports OpenCL 1.2 or
+higher to do hardware accelerated rendering with Butterflow.
 
 This is not a definitive guide. For additional information on how to satisfy the
 OpenCL requirements, please read [How to set up OpenCL in Linux](http://wiki.tiker.net/OpenCLHowTo).
-If you're on Arch Linux, have a look at their 
+If you're on Arch Linux, have a look at their
 [GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
+
+When finished, you can run `butterflow -d` to print a list of detected devices.
 
 # OS X
 
-No setup is necessary because support is provided by default on nearly all
-newer Macs. Run `butterflow -d` to print out a list of detected devices.
+Luckily Apple provides support for OpenCL by default on all newer Macs so you
+will be able to take advantage of hardware acceleration without having to set
+anything up. If you encounter an error that you suspect is related to OpenCL
+it may be because you don't have a compatible graphics device. Double check to
+see if your Mac is listed on Apple's
+[Mac computers that use OpenCL and OpenGL graphics](https://support.apple.com/en-us/HT202823)
+support page.
 
 # Ubuntu
 
@@ -26,7 +33,10 @@ sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-opencl-dev nvidia-modprobe
 sudo apt-get install nvidia-opencl-icd-346
 ```
 
-Now test to see if your GPU is getting picked up with `butterflow -d`.
+Manually set Ubuntu to use the proprietary Nvidia 346 drivers via the
+"Additional Drivers" dialog.
+
+Reboot.
 
 ## Intel or AMD
 
@@ -77,13 +87,17 @@ deb <repos> jessie main non-free
 deb-src <repos> jessie main non-free
 ```
 
-Then refresh your package list with `sudo apt-get update`. Now try installing
-[`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd) or
-[`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd). More
-ICDs are available in the official repositories. Search for them with
-`apt-cache search icd`.
+Refresh your package list.
 
-Now see if your device is getting picked up with `butterflow -d`.
+```
+sudo apt-get update
+```
+
+Now install [`nvidia-opencl-icd`](https://packages.debian.org/jessie/nvidia-opencl-icd)
+or [`amd-opencl-icd`](https://packages.debian.org/jessie/amd-opencl-icd). Note
+that the AMD package provides support for both AMD and Intel devices. More ICDs
+are available in the official repositories. Search for them with
+`apt-cache search icd`.
 
 # Arch Linux
 
@@ -91,5 +105,3 @@ Try installing [`intel-opencl-runtime`](https://aur.archlinux.org/packages/intel
 [`opencl-nvidia`](https://www.archlinux.org/packages/testing/x86_64/opencl-nvidia/),
 or [`amdapp-sdk`](https://aur.archlinux.org/packages/amdapp-sdk/). Note that
 the AMD package provides support for both AMD and Intel devices.
-
-Now see if your device is getting picked up with `butterflow -d`.
