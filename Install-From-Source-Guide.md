@@ -40,18 +40,6 @@ echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-package
 python setup.py develop
 ```
 
-Luckily Apple provides support for OpenCL by default on all newer Macs so you
-will be able to take advantage of some accelerated methods without having to set
-anything up. Try running `butterflow -d` to print out a list of detected OpenCL
-devices. If you encounter an error it may be because you don't have a
-[compatible graphics device](https://github.com/dthpham/butterflow/wiki/Setting-up-OpenCL#minimum-device-requirements).
-Double check to see if your Mac is listed on Apple's
-[Mac computers that use OpenCL and OpenGL graphics](https://support.apple.com/en-us/HT202823)
-support page. Remember that you can always revert to using the software
-rendering mode with the `-sw` flag.
-
-Other than that, Butterflow is ready to be used.
-
 # Ubuntu
 
 These instructions will show you how to get Butterflow working in Ubuntu
@@ -127,7 +115,7 @@ python setup.py develop
 
 # Arch Linux
 
-First install all the dependencies.
+Install dependencis:
 
 ```
 sudo pacman -S git python2-setuptools python2-virtualenv python2-numpy ocl-icd opencl-headers opencv ffmpeg
@@ -144,10 +132,10 @@ echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/butterflo
 python setup.py develop
 ```
 
-# OpenCL Acceleration
+# OpenCL acceleration
 
 Refer to the [Setting up OpenCL](https://github.com/dthpham/butterflow/wiki/Setting-up-OpenCL)
-wiki page for details on how to take advantage of hardware acceleration with
+wiki page for details on how to take advantage of hardware acceleration through
 OpenCL.
 
 # Testing
