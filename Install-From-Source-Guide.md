@@ -115,7 +115,7 @@ python setup.py develop
 
 # Arch Linux
 
-Install dependencis:
+Install dependencies:
 
 ```
 sudo pacman -S git python2-setuptools python2-virtualenv python2-numpy ocl-icd opencl-headers opencv ffmpeg
