@@ -1,20 +1,20 @@
 # Motion Interpolation
 
-Increase a video's frame rate to 120fps.
+Increase a video's frame rate to 120fps:
 
 ```
-butterflow -r 120 [video]
+butterflow -sm -r 120 [video]
 ```
 
 # Slow motion
 
-Slowmo a video to 0.25x speed.
+Slow-mo a video to 0.25x speed:
 
 ```
 butterflow -s full,spd=0.25 [video]
 ```
 
-Slowmo a video to be 30s long.
+Slow-mo a video to be 30s long:
 
 ```
 butterflow -s full,dur=30 [video]
@@ -22,13 +22,13 @@ butterflow -s full,dur=30 [video]
 
 # Single region
 
-Slowmo a 1s region by 0.5x speed.
+Slow-mo a 1s region by 0.5x speed:
 
 ```
 butterflow -s a=5,b=6,spd=0.5 [video]
 ```
 
-Slowmo a 0.5s region to be 3s long.
+Slowmo a 0.5s region to be 3s long:
 
 ```
 butterflow -s a=1.5,b=2,dur=3 [video]
