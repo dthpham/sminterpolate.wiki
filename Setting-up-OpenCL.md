@@ -12,20 +12,22 @@ If you're on Arch Linux, have a look at their
 
 When finished, you can run `butterflow -d` to print a list of detected devices.
 
-Butterflow will automatically pick the fastest rendering method possible but
+Butterflow will always pick the fastest rendering method possible (it will
+automatically switch to OpenCL if it detects you have a compatible device) but
 you can still force it to use software rendering with the `-sw` flag.
 
 # OS X
 
-Luckily Apple provides support for OpenCL by default on all newer Macs so you
+Luckily, Apple provides support for OpenCL by default on all Macs so you
 will be able to take advantage of hardware acceleration without having to set
 anything up.
 
-If you encounter an error that you suspect is related to OpenCL
-it may be because you don't have a compatible graphics device. Double check to
-see if your Mac is listed on Apple's
+If you encounter an error that you suspect is related to OpenCL it may be
+because you don't have a compatible graphics device. Double check to see if
+your Mac is listed on Apple's
 [Mac computers that use OpenCL and OpenGL graphics](https://support.apple.com/en-us/HT202823)
-support page.
+support page and verify that it meets the minimum requirements outlined in the
+[Introduction](#introduction) section.
 
 # Ubuntu
 
@@ -37,10 +39,10 @@ Install these packages:
 sudo apt-get install nvidia-346 nvidia-346-uvm nvidia-modprobe nvidia-opencl-dev nvidia-opencl-icd-346
 ```
 
-Manually set Ubuntu to use the proprietary Nvidia 346 drivers via the
+Then manually set Ubuntu to use the proprietary Nvidia 346 drivers via the
 "Additional Drivers" dialog.
 
-Reboot.
+Finally, reboot.
 
 ## Intel or AMD
 
@@ -108,7 +110,7 @@ Now install a client driver:
 
 # Arch Linux
 
-Install a client driver:
+Just install a client driver:
 
 ```
 # Pick a package
