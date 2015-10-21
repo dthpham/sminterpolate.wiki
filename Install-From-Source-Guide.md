@@ -1,8 +1,8 @@
 # Supported Platforms
 
 Butterflow has been successfully built and tested on several platforms including
-OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), Debian 8.2 (Jessie), and
-Arch Linux. Getting Butterflow to work on other Linux distributions may be
+OS X El Capitan, Windows 10, Ubuntu 15.04 (Vivid Vervet), Debian 8.2 (Jessie),
+and Arch Linux. Getting Butterflow to work on other Linux distributions may be
 possible but expect support to be limited.
 
 # OS X
@@ -34,8 +34,8 @@ source bin/activate
 # Pick up the cv2.so module
 echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-packages/butterflow.pth
 # Alternatively, you can add Homebrew's Python site-packages to your
-# PYTHONPATH. Adding this to your ~/.profile will save you the trouble of
-# having to set this every time you activate the virtual environment:
+# PYTHONPATH. Adding an expoert to your ~/.profile will save you the trouble
+# of having to set this every time you activate the virtual environment:
 # export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
 python setup.py develop
 ```
@@ -43,9 +43,9 @@ python setup.py develop
 # Ubuntu
 
 These instructions will show you how to get Butterflow working in Ubuntu
-15.04 (Vivid Vervet). It's worthy to note that this version of Ubuntu brings
-back support for FFmpeg. Installing Butterflow will be more difficult on older
-versions of Ubuntu because that package is not readily available.
+15.04 (Vivid Vervet). This version of Ubuntu brings back support for FFmpeg.
+Installing Butterflow will be more difficult on older versions of Ubuntu
+because that package is not readily available.
 
 Begin by installing tools, development files, and a generic OpenCL library
 and headers.
@@ -61,24 +61,26 @@ git clone https://github.com/dthpham/butterflow.git
 virtualenv -p /usr/bin/python2 butterflow
 cd butterflow
 source bin/activate
+# dist-packages is a Debian-specific convention that is present in
+# derivative distros
 echo "/usr/lib/python2.7/dist-packages" > lib/python2.7/site-packages/butterflow.pth
 python setup.py develop
 ```
 
 # Debian
 
-Begin by installing FFmpeg. The following instructions are adapted from this [guide](https://www.assetbank.co.uk/support/documentation/install/ffmpeg-debian-squeeze/ffmpeg-debian-jessie/).
+Begin by installing FFmpeg. These instructions are adapted from this [guide](https://www.assetbank.co.uk/support/documentation/install/ffmpeg-debian-squeeze/ffmpeg-debian-jessie/).
 This [gist](https://gist.github.com/holms/7009218) is a tad more comprehensive
 and will show you how to make a package that you can manage with `apt-get`.
 
-First add the multimedia source to bottom of `/etc/apt/sources.list`.
+First add the multimedia source to the bottom of `/etc/apt/sources.list`.
 
 ```
 deb http://www.deb-multimedia.org jessie main non-free
 deb-src http://www.deb-multimedia.org jessie main non-free
 ```
 
-Now update your package list and keyring.
+Update your package list and keyring.
 
 ```
 sudo apt-get update
@@ -86,11 +88,17 @@ sudo apt-get install deb-multimedia-keyring
 sudo apt-get update
 ```
 
-Download the latest package of FFmpeg from their [homepage](http://ffmpeg.org/releases/). Extract it to a folder, `cd` into it
-and run:
+Download dependencies.
 
 ```
 sudo apt-get install build-essential libmp3lame-dev libvorbis-dev libtheora-dev libspeex-dev yasm pkg-config libfaac-dev libopenjpeg-dev libx264-dev
+```
+
+Download the latest package of FFmpeg from their [releases](http://ffmpeg.org/releases/)
+page. Extract it to a folder, `cd` into it and run:
+
+```
+# This is going to install it into /usr/local
 ./configure --enable-gpl --enable-postproc --enable-swscale --enable-avfilter --enable-libmp3lame --enable-libvorbis --enable-libtheora --enable-libx264 --enable-libspeex --enable-shared --enable-pthreads --enable-libopenjpeg --enable-libfaac --enable-nonfree
 make
 sudo make install
@@ -136,13 +144,14 @@ python setup.py develop
 
 Refer to the [Setting up OpenCL](https://github.com/dthpham/butterflow/wiki/Setting-up-OpenCL)
 wiki page for details on how to take advantage of hardware acceleration through
-OpenCL.
+OpenCL. This step isn't mandatory but it's one you are expected to take.
 
 # Testing
 
 You can run a suite of tests against Butterflow to ensure everything is set
 up properly with `python setup.py test` or just `nosetests` if you have [
-nose](https://nose.readthedocs.org/en/latest/) installed.
+nose](https://nose.readthedocs.org/en/latest/) installed. OpenCL is required,
+or else tests will fail.
 
 # Installing
 
