@@ -1,4 +1,4 @@
-# Motion Interpolation
+# Motion interpolation
 
 Increase a video's frame rate to 120fps:
 
