@@ -1,14 +1,30 @@
-# Supported Platforms
+# Preface
+
+When you're finished installing, refer to the [Setting up OpenCL](https://github.com/dthpham/butterflow/wiki/Setting-up-OpenCL)
+wiki page for details on how to take advantage of hardware acceleration through
+OpenCL. This step isn't mandatory but it's one you are expected to take.
+
+You can run a suite of tests against Butterflow to ensure everything is set
+up properly with `python setup.py test` or just `nosetests` if you have [
+nose](https://nose.readthedocs.org/en/latest/) installed. OpenCL is required,
+or else tests will fail.
+
+To install Butterflow outside of a virtual environment, first exit your
+virtualenv if you are in one with `deactivate` and then run
+`python setup.py install`. To uninstall run `pip uninstall butterflow`.
+
+# Supported platforms
 
 Butterflow has been successfully built and tested on several platforms including
-OS X El Capitan, Windows 10, Ubuntu 15.04 (Vivid Vervet), Debian 8.2 (Jessie),
+OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), Debian 8.2 (Jessie),
 and Arch Linux. Getting Butterflow to work on other Linux distributions may be
 possible but expect support to be limited.
 
 # OS X
 
 These instructions will show you how to compile and build a development version
-of Butterflow using OS X's pre-installed Python.
+of Butterflow using OS X's pre-installed Python. This guide only works for
+those using OS X Yosemite and earlier.
 
 To begin, install dependencies with [Homebrew](http://brew.sh/).
 
@@ -139,22 +155,3 @@ source bin/activate
 echo "/usr/lib/python2.7/site-packages/" > lib/python2.7/site-packages/butterflow.pth
 python setup.py develop
 ```
-
-# OpenCL acceleration
-
-Refer to the [Setting up OpenCL](https://github.com/dthpham/butterflow/wiki/Setting-up-OpenCL)
-wiki page for details on how to take advantage of hardware acceleration through
-OpenCL. This step isn't mandatory but it's one you are expected to take.
-
-# Testing
-
-You can run a suite of tests against Butterflow to ensure everything is set
-up properly with `python setup.py test` or just `nosetests` if you have [
-nose](https://nose.readthedocs.org/en/latest/) installed. OpenCL is required,
-or else tests will fail.
-
-# Installing
-
-You can install Butterflow outside of a virtual environment by first exiting
-the virtualenv with `deactivate` and the running `python setup.py install`.
-To uninstall run `pip uninstall butterflow`.
