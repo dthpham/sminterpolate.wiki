@@ -1,4 +1,11 @@
-# Preface
+# Supported platforms
+
+Butterflow has been successfully built and tested on several platforms including
+OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), Debian 8.2 (Jessie),
+and Arch Linux. Getting Butterflow to work on other Linux distributions may be
+possible but expect support to be limited.
+
+# When finished installing
 
 When you're finished installing, refer to the [Setting up OpenCL](https://github.com/dthpham/butterflow/wiki/Setting-up-OpenCL)
 wiki page for details on how to take advantage of hardware acceleration through
@@ -13,18 +20,10 @@ To install Butterflow outside of a virtual environment, first exit your
 virtualenv if you are in one with `deactivate` and then run
 `python setup.py install`. To uninstall run `pip uninstall butterflow`.
 
-# Supported platforms
-
-Butterflow has been successfully built and tested on several platforms including
-OS X Yosemite, Windows 10, Ubuntu 15.04 (Vivid Vervet), Debian 8.2 (Jessie),
-and Arch Linux. Getting Butterflow to work on other Linux distributions may be
-possible but expect support to be limited.
-
 # OS X
 
 These instructions will show you how to compile and build a development version
-of Butterflow using OS X's pre-installed Python. This guide only works for
-those using OS X Yosemite and earlier.
+of Butterflow using OS X's pre-installed Python.
 
 To begin, install dependencies with [Homebrew](http://brew.sh/).
 
@@ -55,6 +54,11 @@ echo "$(brew --prefix)/lib/python2.7/site-packages" > lib/python2.7/site-package
 # export PYTHONPATH=$PYTHONPATH:$(brew --prefix)/lib/python2.7/site-packages
 python setup.py develop
 ```
+
+You may have to manually add /usr/local/lib and /usr/local/include to your
+search paths. If you have Xcode, clang will only search OS X SDK paths by default.
+You should install the Xcode Command Line tools with `xcode-select --install`
+to get a version that searches /usr/local by default.
 
 # Ubuntu
 
