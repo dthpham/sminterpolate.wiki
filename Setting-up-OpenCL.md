@@ -12,6 +12,12 @@ OpenCL requirements, please read [How to set up OpenCL in Linux](http://wiki.tik
 If you're on Arch Linux, have a look at their
 [GPGPU wiki page](https://wiki.archlinux.org/index.php/GPGPU).
 
+When finished, you can run `butterflow -d` to print a list of detected devices.
+
+Butterflow will always pick the fastest rendering method possible (it will
+automatically switch to OpenCL if it detects you have a compatible device) but
+you can still force it to use software rendering with the `-sw` flag.
+
 # OS X
 
 Luckily, Apple provides support for OpenCL by default on all Macs so you
@@ -115,11 +121,3 @@ Just install a client driver:
 # sudo yaourt -S intel-opencl-runtime
 # sudo yaourt -S amdapp-sdk
 ```
-
-# When finished
-
-When finished, you can run `butterflow -d` to print a list of detected devices.
-
-Butterflow will always pick the fastest rendering method possible (it will
-automatically switch to OpenCL if it detects you have a compatible device) but
-you can still force it to use software rendering with the `-sw` flag.
