@@ -56,9 +56,9 @@ python setup.py develop
 ```
 
 You may have to manually add /usr/local/lib and /usr/local/include to your
-search paths. If you have Xcode, clang will only search OS X SDK paths by default.
-You should install the Xcode Command Line tools with `xcode-select --install`
-to get a version that searches /usr/local by default.
+search paths. If you have Xcode, clang will only search OS X SDK paths. You
+should install the Xcode Command Line tools with `xcode-select --install` to
+get a version that searches /usr/local by default.
 
 # Ubuntu
 
